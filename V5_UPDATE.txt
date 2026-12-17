@@ -1,0 +1,7 @@
+AegisOps V5 — Evidence graph and risk intelligence
+
+UI-only patch for the V4.1 backend. No API keys or new dependencies. Stop Uvicorn, back up index.html, extract this ZIP directly into the project folder with overwrite, restart Uvicorn, hard-refresh.
+
+Load incident C (INC-303), compare, then open Evidence graph and Risk intelligence. Try the unrelated incident: zero accepted memories should yield an evidence gap, not cache-related risk flags.
+
+Graph nodes and edges represent the actual response pipeline and heuristic outcome grouping, not a native Hindsight knowledge graph. Risk advisories are text-based, not live telemetry or statistical predictions. Latest completed comparison is session-only; existing browser history remains intact. Benchmarks are historical values from the uploaded V4 and V4.1 runs. No backend change, commands are never executed.

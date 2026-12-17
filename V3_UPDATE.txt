@@ -1,0 +1,11 @@
+AEGISOPS V3 — LOCAL DASHBOARD PATCH
+
+1. Stop Uvicorn with Ctrl+C. Back up index.html and agent.py.
+2. Extract this ZIP directly into your existing AegisOps folder. Replace index.html and agent.py only. Keep app.py, test_agent.py, .env, .venv, and benchmark files unchanged.
+3. Run: .\.venv\Scripts\python.exe -m unittest -v test_agent
+4. Start: .\.venv\Scripts\python.exe -m uvicorn app:app --port 8000
+5. Open http://127.0.0.1:8000 and refresh with Ctrl+F5.
+6. Investigate > Load incident B > Compare. Inspect Memory intelligence. Repeat with unrelated incident.
+7. Learning center > Load synthetic failure > review > tick confirmation > Save feedback to Hindsight. Run related incident again after indexing and inspect whether failed fix is recalled and not recommended as a standalone solution. Synthetic data only.
+
+What changed: responsive command center, safe basic Markdown rendering, memory audit, incident reference badges, recorded benchmark charts, browser-local event history with export, synthetic failed-fix example, tightened diagnosis evidence prompt. No new dependencies or API keys. History stores metadata only, not raw logs. No production automation, auth, real-time monitoring, native knowledge graph, or predictive analytics. Historical benchmark numbers are fixed snapshots from the supplied V1/V2 results, not new V3 results. Live Groq/Hindsight behavior must be verified on your machine. UI tested using mocked API responses; ten existing offline unit tests passed.

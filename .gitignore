@@ -1,0 +1,25 @@
+# Credentials
+.env
+.env.*
+!.env.example
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Backup files
+*.bak
+agent (1).py
+index (1).html
+
+# Generated files
+*.log
+benchmark_results*.json
+
+# Editor settings
+.vscode/
+.idea/
+index (2).html
+V3_UPDATE (1).txt

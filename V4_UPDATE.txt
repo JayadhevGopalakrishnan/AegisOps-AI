@@ -1,0 +1,8 @@
+AegisOps V4 — Outcome-focused retrieval
+Requires existing V3 project and benchmark_v2.py. Stop Uvicorn, back up agent.py/index.html, extract into project root with overwrite. No dependency or .env changes.
+Run: .\.venv\Scripts\python.exe -m unittest -v test_agent test_v4
+Start: .\.venv\Scripts\python.exe -m uvicorn app:app --port 8000
+Refresh http://127.0.0.1:8000 with Ctrl+F5. Memory audit displays three retrieval passes.
+In a new terminal run: .\.venv\Scripts\python.exe benchmark_v4.py
+Upload benchmark_results_v4.json (synthetic data only). The benchmark does not write memory. It uses a new incident ID so it tests transfer, not recall of the same case.
+Three queries can increase latency/API use, and outcome-specific recall may still miss evidence. Counts include overlapping returned statements; the relevance gate remains in place. Old benchmark charts are historical V1/V2 results. No live API tests performed in patch environment. Fifteen offline unit tests passed.

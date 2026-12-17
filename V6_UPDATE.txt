@@ -1,0 +1,5 @@
+AegisOps V6 — deterministic live telemetry simulator
+
+Stop Uvicorn, back up index.html, and extract this ZIP directly into your project with Expand-Archive -Force. Restart the server and hard refresh. No backend or credential changes.
+
+Live simulator: select cache growth, database outage, or healthy control. Start replay (1.1 real seconds per 5 simulated seconds), or advance samples manually. Click Investigate latest alert, then Compare with / without memory. No actual monitoring, prediction, command execution, or autonomous remediation. Alert lead time is scripted.

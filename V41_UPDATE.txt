@@ -1,0 +1,6 @@
+AegisOps V4.1 retrieval correction
+Stop Uvicorn. Back up agent.py and test_v4.py. Extract with overwrite into existing AegisOps folder. No .env or dashboard changes.
+Changes: broader cross-service successful-outcome query; high Hindsight recall budget, 4096 recall tokens, up to 24 returned facts per pass instead of eight; relevance gate explicitly preserves outcome evidence; stronger read-only and uncertainty instructions.
+Run: .\.venv\Scripts\python.exe -m unittest -v test_agent test_v4
+Then start Uvicorn and run benchmark_v41.py in another terminal. Existing V4 results are preserved.
+Unit tests use mocks. Real API compatibility, recall quality, safety and latency require live testing. The broader retrieval may increase cost and latency. No guarantee of recovering the prior successful outcome.
