@@ -22,22 +22,10 @@ When recurring infrastructure failures occur, engineers often repeat investigati
 - **Incident history and benchmarks:** examine local investigation history and recorded synthetic benchmark comparisons.
 
 ## Architecture
+![AegisOps AI System Architecture](assets/AegisOps_Architecture.png)
 
-```mermaid
-flowchart TD
-    A[Simulated telemetry or incident report] --> B[FastAPI]
-    B --> C[Baseline: Groq diagnosis]
-    B --> D[Hindsight: symptoms, successes, failures]
-    D --> E[Deduplicate historical statements]
-    E --> F[Groq relevance gate]
-    F --> G[Groq evidence-informed diagnosis]
-    C --> H[Side-by-side comparison]
-    G --> H
-    F --> I[Evidence graph and risk advisories]
-    H --> J[Human review of actual or labeled synthetic outcome]
-    J --> K[Hindsight retain]
-    K -. Future investigations .-> D
-```
+*System architecture illustrating Hindsight persistent memory, three-pass retrieval, relevance validation, Groq reasoning, and human-reviewed learning.*
+
 
 The model is not fine-tuned. Adaptation happens through persistent retrieval of reviewed experience. A prior successful action is a hypothesis for the current incident, not authorization to execute it.
 
