@@ -7,9 +7,15 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from typing import Literal
 from agent import IncidentAgent
+from security import DemoSecurity
 
 load_dotenv()
 app = FastAPI(title='AegisOps AI')
+app.add_middleware(DemoSecurity)
+
+@app.get('/health')
+def health():
+    return {'status': 'ok'}
 
 class Incident(BaseModel):
     incident: str = Field(min_length=10, max_length=12000)

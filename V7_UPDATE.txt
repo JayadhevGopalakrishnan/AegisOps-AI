@@ -1,0 +1,16 @@
+AegisOps V7 — access-controlled demo hosting preparation
+
+Stop Uvicorn and back up app.py before extracting this patch into the existing project. Preserve .env, .venv, agent.py and index.html. The .env.example file is a template, not your private .env.
+
+Run: .\.venv\Scripts\python.exe -m unittest -v test_agent test_v4 test_security
+Expected: 28 tests, OK. No live provider calls in these tests.
+
+Generate a unique demo password: .\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(32))"
+Open notepad .env and append these fields (replace placeholder with generated password):
+AEGISOPS_REQUIRE_AUTH=1
+AEGISOPS_DEMO_USER=judge
+AEGISOPS_DEMO_PASSWORD=REPLACE_WITH_GENERATED_PASSWORD
+AEGISOPS_REQUESTS_PER_MINUTE=20
+Do not share password or provider keys in chat or commit them. Restart the server and open http://127.0.0.1:8000. Browser should request Basic authentication. Test correct and wrong credentials, and one AI comparison. /health is public and returns only status ok. Local benchmark scripts are unchanged and do not send authentication: for loopback-only benchmarking, remove/empty both demo credentials and set REQUIRE_AUTH=0 (full name AEGISOPS_REQUIRE_AUTH), then restart. Never disable auth on a hosted service.
+
+Commit only app.py security.py test_security.py .env.example README.md V7_UPDATE.txt. V7 is not deployed yet. Shared demo login and in-process rate limiting are not production-grade identity, tenant isolation, distributed abuse protection or a full security audit. Use HTTPS for cloud deployment; only authorized people should receive the password. Do not use real incident logs or secrets in the demo.

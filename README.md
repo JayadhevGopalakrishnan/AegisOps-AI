@@ -4,7 +4,7 @@
 
 AegisOps is an experience-driven incident response assistant built for HackWithHyderabad 4.0. It uses Hindsight persistent memory and Groq to help infrastructure operators learn from previous successful and failed troubleshooting attempts, rather than treating every incident as a new problem.
 
-> V6 hackathon prototype · Synthetic telemetry · Human-reviewed recommendations · No infrastructure commands are executed.
+> V7 access-controlled hackathon prototype · Synthetic telemetry · Human-reviewed recommendations · No infrastructure commands are executed.
 
 ## The problem
 
@@ -110,7 +110,7 @@ In the V6 cache-growth replay, the warning occurred at simulated t+20 s and the 
 ## Tests
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest -v test_agent test_v4
+.\.venv\Scripts\python.exe -m unittest -v test_agent test_v4 test_security
 ```
 
 Run the latest live benchmark in a second terminal while Uvicorn is running and the demo bank contains the synthetic feedback above:
@@ -134,9 +134,15 @@ The live benchmark requires credentials and consumes API credits. Review the gen
 | `benchmark*.py` | Live comparison scripts |
 | `V*_UPDATE.txt`, `UPDATE_README.txt` | Development upgrade notes |
 
+## Access-controlled hosting (V7)
+
+Use a dedicated synthetic demo memory bank. Set server environment variables `AEGISOPS_REQUIRE_AUTH=1`, `AEGISOPS_DEMO_USER=judge`, `AEGISOPS_DEMO_PASSWORD` (a unique random ASCII password of at least 24 characters) and `AEGISOPS_REQUESTS_PER_MINUTE=20`, in addition to the provider keys and bank configuration. Generate a password locally with `python -c "import secrets; print(secrets.token_urlsafe(32))"`; share it privately only with authorized demo users. Do not commit it. To test on localhost, add these variables to your private `.env` and restart Uvicorn. Your browser prompts for the demo username and password. For local benchmarks, use loopback-only mode with demo auth variables removed or empty and `AEGISOPS_REQUIRE_AUTH=0`.
+
+For a managed HTTPS Python web service, install dependencies with `pip install -r requirements.txt` and start with `uvicorn app:app --host 0.0.0.0 --port $PORT`. Set the health check path to `/health`. Set secrets using the host's private environment settings, not Git. Hosting is not verified until deployed and tested. Use one worker for the in-process request limit. This login protects the dashboard and API, not individual identities or tenant access; it is not intended for anonymous public usage. Avoid real logs, passwords and confidential infrastructure data. A deployment's `/health` is only a liveness check, not proof of provider connectivity.
+
 ## Security and limitations
 
-- Local demonstration only. The current API has no server-side authentication, rate limiting, or tenant isolation. Do not expose it directly to the public internet with live provider credentials.
+- V7 supports a single shared demo login using HTTP Basic over HTTPS, a per-process rolling request limit, and a public `/health` endpoint without sensitive data. Authentication is mandatory when `AEGISOPS_REQUIRE_AUTH=1` or `RENDER=true`. Missing or weak demo credentials fail closed. This is not multi-tenant production authentication; authorized users share the configured memory bank. Do not expose the demo without HTTPS and authentication.
 - Telemetry is simulated; no infrastructure connection, automated command execution, or calibrated failure prediction is implemented.
 - Historical statements and AI outputs may be incomplete or inaccurate. The relevance gate is probabilistic, and repeated evidence is not independent confirmation.
 - Operator-reviewed synthetic feedback demonstrates the learning workflow; production use would require stronger provenance, access control, redaction, auditing and evaluation.
